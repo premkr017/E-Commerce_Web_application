@@ -22,8 +22,12 @@
         @if(isset($categories) && count($categories) > 0)
             @foreach($categories as $category)
             <a href="/category/{{ Str::slug($category) }}" class="bg-white p-4 rounded-lg shadow hover:shadow-xl text-center group transition duration-300">
-                <div class="bg-orange-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-2 group-hover:bg-orange-200">
-                    <i data-lucide="box" class="w-8 h-8 text-orange-600"></i>
+                <div class="w-full h-20 mb-2 overflow-hidden rounded-lg bg-orange-50 flex items-center justify-center">
+                    <img
+                        src="https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="{{ $category }}"
+                        class="w-full h-full object-cover"
+                    >
                 </div>
                 <p class="font-semibold text-sm text-gray-700 group-hover:text-orange-600">{{ $category }}</p>
             </a>
