@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Str; // YE LINE ZARURI HAI BLADE KE LIYE
+// use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -182,5 +183,64 @@ public function search(Request $request)
     $results = ['iPhone 15', 'iPhone 14', 'Samsung S24'];
 
     return view('search.results', compact('query', 'results'));
+}
+
+
+public function addToCart(Request $request, $id)
+{
+    $product = [
+        'id' => $id,
+        'name' => 'Product '.$id,
+        'price' => 999,
+        'offer_price' => 799,
+        'image' => 'https://via.placeholder.com/80',
+        'qty' => 1
+    ];
+
+    $cart = session()->get('cart', []);
+
+    if(isset($cart[$id])) {
+        $cart[$id]['qty']++;
+    } else {
+        $cart[$id] = $product;
+    }
+
+    session()->put('cart', $cart);
+    return redirect()->back()->with('success', 'Product added to cart!');
+}
+
+public function cart()
+{
+    $cart = session()->get('cart', []);
+    $subtotal = 0;
+    foreach($cart as $item) {
+        $subtotal += $item['offer_price'] * $item['qty'];
+    }
+
+    $shipping = $subtotal > 499 ? 0 : 40;
+    $gst = $subtotal * 0.18;
+    $total = $subtotal + $shipping + $gst;
+
+    return view('cart.index', compact('cart', 'subtotal', 'shipping', 'gst', 'total'));
+}
+
+public function updateCart(Request $request, $id)
+{
+    $cart = session()->get('cart');
+    if(isset($cart[$id])) {
+        $cart[$id]['qty'] = $request->qty;
+        session()->put('cart', $cart);
+    }
+    return redirect()->route('cart.index');
+}
+
+public function removeCart($id)
+{
+    $cart = session()->get('cart');
+    if(isset($cart[$id])) {
+        unset($cart[$id]);
+        session()->put('cart', $cart);
+    }
+    return redirect()->route('cart.index')->with('success', 'Product removed!');
 }
 }
