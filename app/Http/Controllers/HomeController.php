@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str; // YE LINE ZARURI HAI BLADE KE LIYE
 // use Illuminate\Http\Request;
+use App\Models\Category; // ye upar likhna hai
 
+$categories = Category::all(); // saari category DB se
+$products = Product::with('images')->get(); // product + image dono ek saath
 class HomeController extends Controller
 {
     public function index()
