@@ -38,7 +38,7 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
         @for($i=1; $i<=8; $i++)
         <div class="bg-white p-4 rounded-lg shadow hover:shadow-xl transition">
-            <img src="https://via.placeholder.com/200x200/FFA500/FFFFFF?text=Product{{$i}}" class="w-full mb-2 rounded">
+            <img src="https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full mb-2 rounded">
             <p class="font-bold text-gray-800">Product {{$i}}</p>
             <p class="text-orange-600 font-bold text-lg">₹999</p>
             <button class="bg-orange-600 text-white w-full py-2 rounded mt-2 hover:bg-orange-700">Add to Cart</button>
