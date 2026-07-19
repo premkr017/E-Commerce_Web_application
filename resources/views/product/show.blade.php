@@ -10,7 +10,7 @@
         <div>
             {{-- Main Image with Zoom --}}
             <div class="bg-white p-4 rounded-lg shadow mb-4">
-                <img id="mainImage" src="{{ $product['images'][0] }}" class="w-full h-96 object-contain zoom-image">
+                <img id="mainImage" src="{{ $product['https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'][0] }}" class="w-full h-96 object-contain zoom-image">
             </div>
 
             {{-- Thumbnails --}}

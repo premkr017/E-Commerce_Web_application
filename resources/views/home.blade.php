@@ -7,9 +7,9 @@
     {{-- 1. BANNER SLIDER --}}
     <div class="swiper mySwiper rounded-xl mt-4">
         <div class="swiper-wrapper">
-            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1784358582386-dd244e28a2e0?q=80&w=1121&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded-xl"></div>
-            <div class="swiper-slide"><img src="https://plus.unsplash.com/premium_photo-1784294412379-1db3ce841dcf?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded-xl"></div>
-            <div class="swiper-slide"><img src="https://plus.unsplash.com/premium_photo-1784294424586-caec9c562d91?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded-xl"></div>
+            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded-xl"></div>
+            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded-xl"></div>
+            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded-xl"></div>
         </div>
         <div class="swiper-pagination"></div>
         <div class="swiper-button-next"></div>
