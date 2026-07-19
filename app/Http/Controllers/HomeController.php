@@ -175,4 +175,12 @@ public function category($slug)
 
     return view('category.show', compact('category_name', 'filters', 'products'));
 }
+public function search(Request $request)
+{
+    $query = $request->q;
+    // Dummy: Baad me DB me LIKE query lagayenge
+    $results = ['iPhone 15', 'iPhone 14', 'Samsung S24'];
+
+    return view('search.results', compact('query', 'results'));
+}
 }

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home'); // HOME PAGE
 Route::get('/product/{slug}', [HomeController::class, 'product'])->name('product.show');
 Route::get('/category/{slug}', [HomeController::class, 'category'])->name('category.show');
+Route::get('/search', [HomeController::class, 'search'])->name('search');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
