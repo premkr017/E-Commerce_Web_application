@@ -106,7 +106,7 @@
                     @if($product['is_bestseller']) <span class="absolute top-2 right-2 bg-red-600 text-white text-xs px-2 py-1 rounded">BESTSELLER</span> @endif
 
                     <a href="/product/{{ $product['slug'] }}">
-                        <img src="{{ $product['image'] }}" class="w-full mb-2 rounded">
+                        <img src="https://images.unsplash.com/photo-1562408590-e32931084e23?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="{{ $product['name'] }}" class="w-full mb-2 rounded object-cover">
                         <p class="font-bold text-gray-800">{{ $product['name'] }}</p>
                         <p class="text-sm text-gray-600">{{ $product['brand'] }}</p>
                         <div class="flex items-center gap-2 my-1">
