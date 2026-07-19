@@ -77,6 +77,12 @@
                         >
                             {{ $option }}
                         </button>
+                        <form action="{{ route('cart.add', $product['slug']) }}" method="POST">
+    @csrf
+    <button type="submit" class="bg-orange-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-orange-700 w-full">
+        Add to Cart
+    </button>
+</form>
                     @endforeach
                 </div>
             </div>
