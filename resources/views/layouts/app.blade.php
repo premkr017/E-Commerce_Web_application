@@ -118,6 +118,9 @@
                         <i data-lucide="shopping-cart" class="w-6 h-6"></i><span>Cart</span>
                         <span class="absolute -top-1 -right-1 bg-orange-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
                     </a>
+                    <span class="absolute -top-1 -right-1 bg-orange-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+    {{ count(session('cart', [])) }}
+</span>
                 </div>
             </div>
         </div>

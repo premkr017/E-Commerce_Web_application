@@ -29,7 +29,7 @@
             {{-- 360 View Placeholder --}}
             <div class="bg-white p-4 rounded-lg shadow">
                 <h3 class="font-bold mb-2">360° View</h3>
-                <img src="https://via.placeholder.com/600x300/CCCCCC/000?text=360+View+Coming+Soon" class="w-full rounded">
+                <img src="https://images.unsplash.com/photo-1759588071781-2c3ba9128497?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded">
             </div>
         </div>
 
