@@ -10,7 +10,8 @@
         <div>
             {{-- Main Image with Zoom --}}
             <div class="bg-white p-4 rounded-lg shadow mb-4">
-                <img id="mainImage" src="{{ $product['https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'][0] }}" class="w-full h-96 object-contain zoom-image">
+               {{-- Is line ko change karein --}}
+<img id="mainImage" src="{{ $product['image'] ?? $product['images'][0] ?? 'https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop' }}" class="w-full h-96 object-contain zoom-image">
             </div>
 
             {{-- Thumbnails --}}
@@ -29,7 +30,7 @@
             {{-- 360 View Placeholder --}}
             <div class="bg-white p-4 rounded-lg shadow">
                 <h3 class="font-bold mb-2">360° View</h3>
-                <img src="https://images.unsplash.com/photo-1759588071781-2c3ba9128497?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded">
+                <img src="https://images.unsplash.com/photo-1764746250417-2cc103a45a56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full rounded">
             </div>
         </div>
 
