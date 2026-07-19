@@ -141,4 +141,38 @@ public function showProduct($slug)
 
     return view('product.show', compact('product'));
 }
+public function category($slug)
+{
+    // BACKEND: Dummy Filter Data
+    $category_name = ucfirst(str_replace('-', ' ', $slug));
+
+    $filters = [
+        'brands' => ['Apple', 'Samsung', 'OnePlus', 'Vivo', 'Oppo'],
+        'price_ranges' => ['Under ₹10,000', '₹10,000 - ₹25,000', '₹25,000 - ₹50,000', 'Above ₹50,000'],
+        'colors' => ['Black', 'White', 'Blue', 'Red', 'Green'],
+        'sizes' => ['S', 'M', 'L', 'XL', 'XXL'],
+        'ratings' => [4, 3, 2, 1],
+        'discounts' => ['10% or more', '25% or more', '50% or more', '70% or more']
+    ];
+
+    // Dummy 12 Products
+    $products = [];
+    for($i=1; $i<=12; $i++) {
+        $products[] = [
+            'name' => $category_name . ' Product ' . $i,
+            'slug' => 'product-'.$i,
+            'price' => rand(999, 50000),
+            'offer_price' => rand(499, 45000),
+            'discount' => rand(5, 70),
+            'brand' => $filters['brands'][array_rand($filters['brands'])],
+            'rating' => rand(30, 50) / 10,
+            'image' => 'https://via.placeholder.com/200x200/FFA500/FFFFFF?text='.$category_name.$i,
+            'is_new' => $i <= 3,
+            'is_bestseller' => $i <= 2,
+            'in_stock' => $i % 3 != 0
+        ];
+    }
+
+    return view('category.show', compact('category_name', 'filters', 'products'));
+}
 }

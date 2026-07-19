@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 // 2. PUBLIC ROUTES - LOGIN KE BINA BHI KHULEGA
 Route::get('/', [HomeController::class, 'index'])->name('home'); // HOME PAGE
 Route::get('/product/{slug}', [HomeController::class, 'product'])->name('product.show');
+Route::get('/category/{slug}', [HomeController::class, 'category'])->name('category.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
