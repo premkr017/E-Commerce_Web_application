@@ -58,3 +58,35 @@ class ProfileController extends Controller
         return Redirect::to('/');
     }
 }
+
+<?php
+namespace App\Http\Controllers;
+use Illuminate\Http\Request; use Illuminate\Support\Facades\Auth; use Illuminate\Support\Facades\Hash;
+
+class ProfileController extends Controller
+{
+    public function edit(){ return view('profile.edit'); }
+
+    public function update(Request $request){
+        $user = Auth::user();
+        $request->validate(['name'=>'required','phone'=>'nullable','photo'=>'nullable|image|max:2048']);
+
+        if($request->hasFile('photo')){
+            $path = $request->file('photo')->store('profile','public');
+            $user->photo = $path;
+        }
+        $user->name = $request->name;
+        $user->phone = $request->phone;
+        $user->save();
+        return back()->with('success','Profile Updated');
+    }
+
+    public function updatePassword(Request $request){
+        $request->validate(['current_password'=>'required','password'=>'required|confirmed|min:8']);
+        if(!Hash::check($request->current_password, Auth::user()->password)){
+            return back()->with('error','Current password galat hai');
+        }
+        Auth::user()->update(['password'=>Hash::make($request->password)]);
+        return back()->with('success','Password Changed');
+    }
+}

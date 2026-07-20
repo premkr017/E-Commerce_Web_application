@@ -97,5 +97,5 @@
         </div>
     @endif
 </div>
-
+<a href="{{route('checkout.index')}}" class="w-full bg-orange-500 text-white py-3 rounded-lg block text-center">Proceed to Checkout</a>
 @endsection

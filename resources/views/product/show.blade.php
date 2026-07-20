@@ -97,7 +97,14 @@
                 <button class="bg-orange-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-orange-700">Add to Cart</button>
                 <button class="bg-yellow-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-yellow-600">Buy Now</button>
             </div>
-
+<form action="{{ route('wishlist.add', $product->id?? 1) }}" method="POST">
+    @csrf
+    <button type="submit" class="border px-6 py-3 rounded-lg">🤍 Add to Wishlist</button>
+</form>
+<form action="{{ route('compare.add', $product->id?? 1) }}" method="POST">
+    @csrf
+    <button type="submit" class="border px-6 py-3 rounded-lg">⚖️ Add to Compare</button>
+</form>
             {{-- Description --}}
             <div class="bg-white p-4 rounded-lg shadow mb-4">
                 <h3 class="font-bold text-lg mb-2">Product Description</h3>

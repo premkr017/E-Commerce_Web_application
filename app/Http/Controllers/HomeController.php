@@ -3,15 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Str; // YE LINE ZARURI HAI BLADE KE LIYE
-use App\Models\Category; // ye upar likhna hai
-use App\Models\Product; // Product model ko import kiya
+use Illuminate\Support\Str;
+use App\Models\Category;
+use App\Models\Product;
 class HomeController extends Controller
 {
     public function index()
-
     {
-        // BACKEND: Unlimited Categories Array
+        // BACKEND: Unlimited Categories Array (home page ke liye dummy)
         $categories = [
             'Electronics', 'Fashion', 'Grocery', 'Mobile', 'Laptop', 'Accessories', 'Furniture', 'Books', 'Beauty','Toys','Home Appliances','Sports','Health','Kitchen','Automobile'
         ];
@@ -20,7 +19,23 @@ class HomeController extends Controller
 
         return view('home', compact('categories', 'brands'));
     }
-    public function product($slug)
+
+    public function indexDashboard()
+    {
+        $categories = Category::query()
+            ->orderByDesc('id')
+            ->limit(12)
+            ->get();
+
+        $products = Product::query()
+            ->with('category')
+            ->orderByDesc('id')
+            ->limit(12)
+            ->get();
+
+        return view('dashboard', compact('categories', 'products'));
+    }
+    public function product(string $slug)
 {
     // BACKEND: Dummy Product Data. Baad me DB se aayega
     $product = [
@@ -165,11 +180,12 @@ public function search(Request $request)
     // Dummy: Baad me DB me LIKE query lagayenge
     $results = ['iPhone 15', 'iPhone 14', 'Samsung S24'];
 
-    return view('search.results', compact('query', 'results'));
+    $view = view()->exists('search.results') ? 'search.results' : 'search';
+    return view($view, compact('query', 'results'));
 }
 
 
-public function addToCart(Request $request, $id)
+public function addToCart(Request $request, int $id)
 {
     $product = [
         'id' => $id,
@@ -207,23 +223,141 @@ public function cart()
     return view('cart.index', compact('cart', 'subtotal', 'shipping', 'gst', 'total'));
 }
 
-public function updateCart(Request $request, $id)
+public function updateCart(Request $request, int $id)
 {
     $cart = session()->get('cart');
     if(isset($cart[$id])) {
         $cart[$id]['qty'] = $request->qty;
         session()->put('cart', $cart);
     }
-    return redirect()->route('cart.index');
+    return redirect('/cart');
 }
 
-public function removeCart($id)
+public function removeCart(int $id)
 {
     $cart = session()->get('cart');
     if(isset($cart[$id])) {
         unset($cart[$id]);
         session()->put('cart', $cart);
     }
-    return redirect()->route('cart.index')->with('success', 'Product removed!');
+    return redirect('/cart')->with('success', 'Product removed!');
+}
+// WISHLIST FUNCTIONS
+
+public function addToWishlist($id)
+{
+    $product = Product::find($id);
+    if(!$product) $product = (object)$this->dummyProducts(1)[0]; // DB nahi hai to dummy
+
+    $wishlistItem = [
+        'id' => $id,
+        'name' => $product->name,
+        'price' => $product->price?? 999,
+        'offer_price' => $product->offer_price?? 799,
+        'image' => $product->images[0]->image?? 'https://picsum.photos/80',
+        'slug' => $product->slug?? 'product-'.$id,
+    ];
+
+    $wishlist = session()->get('wishlist', []);
+
+    // Agar pehle se hai to add mat karo
+    if(!isset($wishlist[$id])) {
+        $wishlist[$id] = $wishlistItem;
+        session()->put('wishlist', $wishlist);
+        return redirect()->back()->with('success', 'Product added to Wishlist!');
+    }
+
+    return redirect()->back()->with('info', 'Product already in Wishlist!');
+}
+
+public function wishlist()
+{
+    $wishlist = session()->get('wishlist', []);
+    return view('wishlist.index', compact('wishlist'));
+}
+
+public function removeWishlist($id)
+{
+    $wishlist = session()->get('wishlist');
+    if(isset($wishlist[$id])) {
+        unset($wishlist[$id]);
+        session()->put('wishlist', $wishlist);
+    }
+    return redirect()->route('wishlist.index')->with('success', 'Product removed from Wishlist!');
+}
+
+public function moveToCart($id)
+{
+    // 1. Wishlist se uthao
+    $wishlist = session()->get('wishlist');
+    if(isset($wishlist[$id])){
+        // 2. Cart me add karo
+        $this->addToCart(request(), $id);
+        // 3. Wishlist se hatao
+        unset($wishlist[$id]);
+        session()->put('wishlist', $wishlist);
+    }
+    return redirect()->route('cart.index')->with('success', 'Moved to Cart!');
+}
+// COMPARE FUNCTIONS - MAX 4 PRODUCTS
+
+public function addToCompare($id)
+{
+    $product = Product::find($id);
+    if(!$product) $product = (object)$this->dummyProducts(1)[0];
+
+    $compareItem = [
+        'id' => $id,
+        'name' => $product->name,
+        'price' => $product->price?? 999,
+        'offer_price' => $product->offer_price?? 799,
+        'discount' => $product->discount?? 10,
+        'brand' => $product->brand?? 'Brand',
+        'image' => $product->images[0]->image?? 'https://picsum.photos/100',
+        'slug' => $product->slug?? 'product-'.$id,
+        'rating' => $product->ratings?? $product->rating?? 4.5,
+        'specifications' => $product->specifications?? ['Display' => '6.7 inch', 'RAM' => '8GB'],
+        'features' => $product->features?? ['Feature 1', 'Feature 2'],
+        'warranty' => $product->warranty?? '1 Year',
+    ];
+
+    $compare = session()->get('compare', []);
+
+    // Max 4 product hi
+    if(count($compare) >= 4){
+        return redirect()->back()->with('error', 'You can compare max 4 products');
+    }
+
+    if(!isset($compare[$id])) {
+        $compare[$id] = $compareItem;
+        session()->put('compare', $compare);
+        return redirect()->back()->with('success', 'Added to Compare!');
+    }
+
+    return redirect()->back()->with('info', 'Already in Compare List!');
+}
+
+public function compare()
+{
+    $compare = session()->get('compare', []);
+
+    // Saare spec key nikal lo taki table ban sake
+    $allSpecs = [];
+    foreach($compare as $item){
+        $allSpecs = array_merge($allSpecs, array_keys($item['specifications']));
+    }
+    $allSpecs = array_unique($allSpecs);
+
+    return view('compare.index', compact('compare', 'allSpecs'));
+}
+
+public function removeCompare($id)
+{
+    $compare = session()->get('compare');
+    if(isset($compare[$id])) {
+        unset($compare[$id]);
+        session()->put('compare', $compare);
+    }
+    return redirect()->route('compare.index')->with('success', 'Removed from Compare!');
 }
 }
