@@ -13,21 +13,7 @@ class HomeController extends Controller
     {
         // BACKEND: Unlimited Categories Array
         $categories = [
-            'Electronics',
-            'Fashion',
-            'Grocery',
-            'Mobile',
-            'Laptop',
-            'Accessories',
-            'Furniture',
-            'Books',
-            'Beauty',
-            'Toys',
-            'Home Appliances',
-            'Sports',
-            'Health',
-            'Kitchen',
-            'Automobile'
+            'Electronics', 'Fashion', 'Grocery', 'Mobile', 'Laptop', 'Accessories', 'Furniture', 'Books', 'Beauty','Toys','Home Appliances','Sports','Health','Kitchen','Automobile'
         ];
 
         $brands = ['Apple', 'Samsung', 'Nike', 'Sony', 'LG'];
@@ -79,10 +65,7 @@ class HomeController extends Controller
 
     return view('product.show', compact('product'));
 }
-public function showProduct($slug)
-
-    // Aapka code...
-
+public function showProduct(string $slug)
 {
     $product = [
         'name' => 'Apple iPhone 15 Pro Max 256GB',
@@ -142,7 +125,7 @@ public function showProduct($slug)
 
     return view('product.show', compact('product'));
 }
-public function category($slug)
+public function category(string $slug)
 {
     // BACKEND: Dummy Filter Data
     $category_name = ucfirst(str_replace('-', ' ', $slug));
