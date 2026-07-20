@@ -1,14 +1,18 @@
-# TODO - Cart Page Fixes ✅
+# Fix CheckoutController.php ParseError - TODO
 
-## Step 1: Fix `resources/views/cart/index.blade.php` ✅
-- [x] Removed duplicate `<x-app-layout>` wrapper, now using only `@extends('layouts.app')`
-- [x] Fixed `@section` / `@endsection` structure
-- [x] Removed the second placeholder block at bottom
-- [x] Moved "Proceed to Checkout" button inside the main content area styled as proper link
-- [x] Added quantity +/- buttons, SVG icons, discount badge, hover effects
-- [x] Better empty cart state with shopping cart SVG icon
-- [x] Proper responsive grid layout
+## ✅ Step 1: Clean CheckoutController.php — DONE
+- [x] Single `<?php` tag, one namespace, one clean class
+- [x] Methods: `index()`, `placeOrder()`, `applyCoupon()`, `success()`, `createOrder()`, `verifyPayment()`
 
-## Step 2: Fix `resources/views/layouts/app.blade.php` ✅
-- [x] Removed stray `@auth`/`@endauth` code that was hanging outside `</html>` tag
+## ✅ Step 2: Clean RazorpayController.php — DONE
+- [x] Removed extra `<?php` and nested class definitions
+
+## ✅ Step 3: Fix routes/web.php duplicate route conflicts — DONE
+- [x] Removed duplicate `checkout.index` route
+- [x] Removed duplicate `api.create.order`, `api.verify.payment`, `checkout.place` routes
+- [x] All Razorpay API routes now point to CheckoutController (which has both payment and checkout logic)
+
+## ✅ Step 4: Fix checkout blade files "Undefined variable $slot" error — DONE
+- [x] Converted `checkout/index.blade.php` from `@extends('layouts.app')` to `<x-app-layout>` component format
+- [x] Converted `checkout/success.blade.php` from `@extends('layouts.app')` to `<x-app-layout>` component format
 

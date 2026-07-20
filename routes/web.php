@@ -48,16 +48,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
 
     Route::get('/returns', [OrderController::class, 'returns'])->name('returns.index');
-
-    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout/place-order', [CheckoutController::class, 'placeOrder'])->name('checkout.place');
     Route::post('/apply-coupon', [CheckoutController::class, 'applyCoupon'])->name('coupon.apply');
     Route::get('/order-success/{order_id}', [CheckoutController::class, 'success'])->name('orders.success');
 
-    Route::post('/api/create-order', [RazorpayController::class, 'createOrder'])->name('api.create.order');
-    Route::post('/api/verify-payment', [RazorpayController::class, 'verifyPayment'])->name('api.verify.payment');
+    // Razorpay payment API routes
+    Route::post('/api/create-order', [CheckoutController::class, 'createOrder'])->name('api.create.order');
+    Route::post('/api/verify-payment', [CheckoutController::class, 'verifyPayment'])->name('api.verify.payment');
+
     // Default address set karne ke liye route
-Route::post('/addresses/{id}/default', [\App\Http\Controllers\AddressController::class, 'setDefault'])->name('addresses.default');
+    Route::post('/addresses/{id}/default', [AddressController::class, 'setDefault'])->name('addresses.default');
 });
 
 require __DIR__.'/auth.php';
