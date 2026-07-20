@@ -34,9 +34,4 @@
         </div>
     </body>
 </html>
-@auth
-    <a href="/dashboard">Hi, {{ Auth::user()->name }}</a>
-    <form method="POST" action="{{ route('logout') }}"> @csrf <button>Logout</button> </form>
-@else
-    <a href="/login">Login</a> / <a href="/register">Register</a>
-@endauth
+

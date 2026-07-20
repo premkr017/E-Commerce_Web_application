@@ -1,12 +1,14 @@
-# TODO
+# TODO - Cart Page Fixes ✅
 
-- [x] Inspect dashboard route/controller flow: why category/product cards not rendered
-- [x] Add database fetch logic for categories and latest products in dashboard route/controller
-- [x] Update `resources/views/dashboard.blade.php` to render category cards + product list using passed data
-- [x] Ensure URLs for category/product pages use existing routes
-- [x] (If needed) Add empty-state messages when no data exists
-- [x] Test by logging in and visiting `/dashboard`
+## Step 1: Fix `resources/views/cart/index.blade.php` ✅
+- [x] Removed duplicate `<x-app-layout>` wrapper, now using only `@extends('layouts.app')`
+- [x] Fixed `@section` / `@endsection` structure
+- [x] Removed the second placeholder block at bottom
+- [x] Moved "Proceed to Checkout" button inside the main content area styled as proper link
+- [x] Added quantity +/- buttons, SVG icons, discount badge, hover effects
+- [x] Better empty cart state with shopping cart SVG icon
+- [x] Proper responsive grid layout
 
-
-
+## Step 2: Fix `resources/views/layouts/app.blade.php` ✅
+- [x] Removed stray `@auth`/`@endauth` code that was hanging outside `</html>` tag
 
